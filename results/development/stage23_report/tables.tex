@@ -1,0 +1,62 @@
+% Written by development/stage23_tables.R from results/development/stage23_summary.rds.
+\begin{table}[H]
+    \begin{threeparttable}
+        \caption{Stage 2--3 study: impact and item-covariate effects by procedure and share of items with residual DIF, averaged over the 36 factorial conditions with each share.}
+        \label{tab:s-stage23}
+        \centering
+        \small
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{lcccccccc}
+            \toprule
+             & \multicolumn{4}{c}{10\% residual DIF} & \multicolumn{4}{c}{30\% residual DIF} \\
+            \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+             & Impact & \multicolumn{3}{c}{Item-covariate effects} & Impact & \multicolumn{3}{c}{Item-covariate effects} \\
+            \cmidrule(lr){2-2} \cmidrule(lr){3-5} \cmidrule(lr){6-6} \cmidrule(lr){7-9}
+            Center & Cov. & Cov. & 5th pct. & SE/SD & Cov. & Cov. & 5th pct. & SE/SD \\
+            \midrule
+            Null-centered                      & .946 & .925 & .876 & 0.97 & .929 & .851 & .657 & 0.86 \\
+            Estimate-centered                  & .953 & .982 & .956 & 1.15 & .943 & .964 & .847 & 1.12 \\
+            Threshold $\sqrt{2\log\log N}$     & \textbf{.950} & \textbf{.952} & \textbf{.919} & \textbf{1.02} & \textbf{.942} & \textbf{.928} & \textbf{.783} & \textbf{0.98} \\
+            Threshold $\sqrt{\log N}$          & .948 & .941 & .905 & 1.00 & .939 & .905 & .731 & 0.94 \\
+            Threshold $\kappa = 3$             & .948 & .938 & .896 & 0.99 & .938 & .895 & .713 & 0.92 \\
+            Threshold $\sqrt{2\log(JC)}$       & .948 & .936 & .892 & 0.99 & .937 & .889 & .701 & 0.91 \\
+            Oracle                             & .948 & .948 & .933 & 1.01 & .945 & .931 & .857 & 0.99 \\
+            \bottomrule
+        \end{tabular}
+        \begin{tablenotes}
+            \small
+            \item \textit{Note.} Coverage of symmetric 95\% intervals, pooled over the cells of the 36 conditions with each share (1,000 replications each). 5th pct.: 5th percentile of coverage over the $36 \times 8$ condition-by-effect cells. SE/SD: mean bootstrap standard error over the empirical standard deviation of the estimates. The default is in bold.
+        \end{tablenotes}
+    \end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+    \begin{threeparttable}
+        \caption{Stage 2--3 study: residual DIF by procedure and share of items with residual DIF, averaged over the 36 factorial conditions with each share.}
+        \label{tab:s-stage23-resid}
+        \centering
+        \small
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{lcccccccccc}
+            \toprule
+             & \multicolumn{5}{c}{10\% residual DIF} & \multicolumn{5}{c}{30\% residual DIF} \\
+            \cmidrule(lr){2-6} \cmidrule(lr){7-11}
+             & \multicolumn{2}{c}{Coverage} & & & & \multicolumn{2}{c}{Coverage} & & & \\
+            \cmidrule(lr){2-3} \cmidrule(lr){7-8}
+            Center & 0 & $\neq 0$ & Type I & FDR & Power & 0 & $\neq 0$ & Type I & FDR & Power \\
+            \midrule
+            Null-centered                      & .955 & .949 & .043 & .039 & .40 & .952 & .943 & .047 & .038 & .47 \\
+            Estimate-centered                  & .960 & .955 & .041 & .022 & .40 & .959 & .951 & .044 & .021 & .46 \\
+            Threshold $\sqrt{2\log\log N}$     & \textbf{.957} & \textbf{.953} & \textbf{.039} & \textbf{.025} & \textbf{.41} & \textbf{.956} & \textbf{.950} & \textbf{.041} & \textbf{.024} & \textbf{.47} \\
+            Threshold $\sqrt{\log N}$          & .956 & .952 & .043 & .027 & .42 & .954 & .949 & .046 & .029 & .47 \\
+            Threshold $\kappa = 3$             & .956 & .952 & .043 & .031 & .41 & .954 & .948 & .046 & .034 & .47 \\
+            Threshold $\sqrt{2\log(JC)}$       & .956 & .952 & .043 & .035 & .40 & .953 & .948 & .046 & .035 & .47 \\
+            Oracle                             & .956 & .953 & .043 & .037 & .41 & .956 & .951 & .044 & .032 & .46 \\
+            \bottomrule
+        \end{tabular}
+        \begin{tablenotes}
+            \small
+            \item \textit{Note.} Coverage of symmetric 95\% intervals, pooled over the cells of the 36 conditions with each share (1,000 replications each). Coverage 0 and $\neq 0$: cells without and with residual DIF. Type I: rejection rate at $p < .05$ for cells without residual DIF. FDR and Power: Benjamini--Hochberg at 5\%. The default is in bold.
+        \end{tablenotes}
+    \end{threeparttable}
+\end{table}

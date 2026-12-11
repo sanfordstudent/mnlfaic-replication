@@ -1,0 +1,15 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Contains PREVIC person-level data (sex and age of the children); not redistributed.
+# Rebuilt from the data download; see README.md.
+results/main/conditions.rds
+
+# Data and fits written by 01_prepare_previc.R and 02_previc_analysis.R
+results/previc/*.rds
+
+# Raw simulation runs
+results/main/runs/
+results/development/stage23_runs/

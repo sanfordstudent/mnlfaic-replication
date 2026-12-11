@@ -1,0 +1,68 @@
+TITLE: effects on developmental variables by gender and domain:
+  no DIF (2PL with latent regression on female)
+  ! Parameterization:
+  !   logit P(u_ij = 1) = lambda_ji * (dev_i - b_ji)
+  !   log lambda_ji = loglam_0j + kappa_k * female
+  !   b_ji          = b_0j      + gamma_k * female
+  ! with kappa_k = gamma_k = 0 for all items (no DIF).
+  ! gamma_k: difficulty shift for girls in latent-SD units (+ = harder).
+  ! kappa_k: log-slope shift for girls (slope multiplied by exp(kappa_k)).
+  ! In Mplus, logit P = lambda*dev - tau, so tau_ji = lambda_ji * b_ji.
+DATA:
+  FILE = "dscore_w8_full.dat";
+VARIABLE:
+NAMES = id female cov_gagebrth cmd141 cmd148 cmm039 cmm041 fmd013 fmd015 fmm014
+     fmm016 gmd068 gmd069 gmd070 gmd168;
+MISSING=.;
+USEVARIABLES = female cmd141-gmd168;
+CATEGORICAL = cmd141-gmd168;
+ANALYSIS:
+
+estimator = MLF; link = logit; integration = 30;
+! MLF: same likelihood as ML, standard errors from first-order derivatives
+! (with ML the information matrix of the moderated models is not positive
+! definite).
+
+MODEL:
+    ! slopes (l1-l12) and thresholds (t1-t12) are defined in MODEL CONSTRAINT
+    dev BY cmd141-gmd168* (l1-l12);
+    [cmd141$1-gmd168$1] (t1-t12);
+    dev@1;
+    [dev@0];
+    dev ON female;
+
+MODEL CONSTRAINT:
+    ! nonzero starting values: with loglam = b = 0 Mplus leaves the cognitive
+    ! (unmoderated) items at their starting values
+    new(loglam1-loglam12*0.1 b1-b12*-1);
+
+    ! cognitive items: no DIF
+    l1 = exp(loglam1);
+    t1 = exp(loglam1)*b1;
+    l2 = exp(loglam2);
+    t2 = exp(loglam2)*b2;
+    l3 = exp(loglam3);
+    t3 = exp(loglam3)*b3;
+    l4 = exp(loglam4);
+    t4 = exp(loglam4)*b4;
+
+    ! fine motor items: no DIF
+    l5 = exp(loglam5);
+    t5 = exp(loglam5)*b5;
+    l6 = exp(loglam6);
+    t6 = exp(loglam6)*b6;
+    l7 = exp(loglam7);
+    t7 = exp(loglam7)*b7;
+    l8 = exp(loglam8);
+    t8 = exp(loglam8)*b8;
+
+    ! gross motor items: no DIF
+    l9 = exp(loglam9);
+    t9 = exp(loglam9)*b9;
+    l10 = exp(loglam10);
+    t10 = exp(loglam10)*b10;
+    l11 = exp(loglam11);
+    t11 = exp(loglam11)*b11;
+    l12 = exp(loglam12);
+    t12 = exp(loglam12)*b12;
+

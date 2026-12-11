@@ -1,0 +1,69 @@
+TITLE: effects on developmental variables by gender and domain:
+  difficulty and log-slope DIF by item group (no residual DIF)
+  ! Parameterization:
+  !   logit P(u_ij = 1) = lambda_ji * (dev_i - b_ji)
+  !   log lambda_ji = loglam_0j + kappa_k * female
+  !   b_ji          = b_0j      + gamma_k * female
+  ! for motor items in group k (fine, gross); cognitive items have no DIF.
+  ! gamma_k: difficulty shift for girls in latent-SD units (+ = harder).
+  ! kappa_k: log-slope shift for girls (slope multiplied by exp(kappa_k)).
+  ! In Mplus, logit P = lambda*dev - tau, so tau_ji = lambda_ji * b_ji.
+DATA:
+  FILE = "dscore_w8_full.dat";
+VARIABLE:
+NAMES = id female cov_gagebrth cmd141 cmd148 cmm039 cmm041 fmd013 fmd015 fmm014
+     fmm016 gmd068 gmd069 gmd070 gmd168;
+MISSING=.;
+USEVARIABLES = female cmd141-gmd168;
+CATEGORICAL = cmd141-gmd168;
+CONSTRAINT = female;
+ANALYSIS:
+
+estimator = MLF; link = logit; integration = 30;
+! MLF: same likelihood as ML, standard errors from first-order derivatives
+! (with ML the information matrix of the moderated models is not positive
+! definite).
+
+MODEL:
+    ! slopes (l1-l12) and thresholds (t1-t12) are defined in MODEL CONSTRAINT
+    dev BY cmd141-gmd168* (l1-l12);
+    [cmd141$1-gmd168$1] (t1-t12);
+    dev@1;
+    [dev@0];
+    dev ON female;
+
+MODEL CONSTRAINT:
+    ! nonzero starting values: with loglam = b = 0 Mplus leaves the cognitive
+    ! (unmoderated) items at their starting values
+    new(loglam1-loglam12*0.1 b1-b12*-1 kap_f*0 kap_g*0 gam_f*0 gam_g*0);
+
+    ! cognitive items: no DIF
+    l1 = exp(loglam1);
+    t1 = exp(loglam1)*b1;
+    l2 = exp(loglam2);
+    t2 = exp(loglam2)*b2;
+    l3 = exp(loglam3);
+    t3 = exp(loglam3)*b3;
+    l4 = exp(loglam4);
+    t4 = exp(loglam4)*b4;
+
+    ! fine motor items: common log-slope and difficulty DIF
+    l5 = exp(loglam5 + kap_f*female);
+    t5 = exp(loglam5 + kap_f*female)*(b5 + gam_f*female);
+    l6 = exp(loglam6 + kap_f*female);
+    t6 = exp(loglam6 + kap_f*female)*(b6 + gam_f*female);
+    l7 = exp(loglam7 + kap_f*female);
+    t7 = exp(loglam7 + kap_f*female)*(b7 + gam_f*female);
+    l8 = exp(loglam8 + kap_f*female);
+    t8 = exp(loglam8 + kap_f*female)*(b8 + gam_f*female);
+
+    ! gross motor items: common log-slope and difficulty DIF
+    l9 = exp(loglam9 + kap_g*female);
+    t9 = exp(loglam9 + kap_g*female)*(b9 + gam_g*female);
+    l10 = exp(loglam10 + kap_g*female);
+    t10 = exp(loglam10 + kap_g*female)*(b10 + gam_g*female);
+    l11 = exp(loglam11 + kap_g*female);
+    t11 = exp(loglam11 + kap_g*female)*(b11 + gam_g*female);
+    l12 = exp(loglam12 + kap_g*female);
+    t12 = exp(loglam12 + kap_g*female)*(b12 + gam_g*female);
+
